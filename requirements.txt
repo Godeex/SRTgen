@@ -1,0 +1,34 @@
+# SRTgen 依赖清单
+#
+# 安装顺序：
+#   1) 先装与服务器 CUDA 版本匹配的 torch（下面以 cu124 为例，请勿直接用本文件的 CPU 轮子）：
+#        pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+#   2) 再安装其余依赖：
+#        pip install -r requirements.txt
+#
+# 系统依赖：需安装 ffmpeg（用于抽取音频），例如 apt/yum install ffmpeg 或 conda install ffmpeg
+#
+# 模型权重：首次运行经 HuggingFace 下载；国内设 HF_ENDPOINT=https://hf-mirror.com，海外不设即可。
+
+# torch 已在上文单独安装（CUDA 版）。此处仅作声明，避免缺依赖时报错：
+torch>=2.6
+
+transformers==4.57.6   # qwen-asr 硬性要求 4.57.6，请勿升级
+qwen-asr==0.0.6
+nagisa==0.2.11         # 日语分词，强制对齐器依赖
+nemo_toolkit[asr]==3.0.0
+librosa==0.11.0
+soundfile==0.14.0
+huggingface_hub>=0.30
+sentencepiece==0.2.2
+numpy==2.4.6
+tokenizers==0.22.2
+safetensors==0.8.0
+scipy==1.17.1
+filelock==3.32.3
+requests>=2.28         # DeepSeek 翻译 API 用（仅标准库 urllib 也可，requests 为兼容）
+regex==2026.7.19
+av==18.1.0
+lightning==2.4.0
+pytorch-lightning==2.6.5
+torchmetrics==1.9.0
